@@ -2,6 +2,7 @@
 
 namespace Kiwilan\Ebook\Formats\Audio;
 
+use Composer\InstalledVersions;
 use DateTime;
 use Kiwilan\Ebook\Ebook;
 use Kiwilan\Ebook\EbookCover;
@@ -27,7 +28,7 @@ class AudiobookModule extends EbookModule
 
     public static function checkPackage(): void
     {
-        if (! \Composer\InstalledVersions::isInstalled('kiwilan/php-audio')) {
+        if (! InstalledVersions::isInstalled('kiwilan/php-audio')) {
             throw new \Exception('To handle audiobooks, you have to install `kiwilan/php-audio`, see https://github.com/kiwilan/php-audio');
         }
     }

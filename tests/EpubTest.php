@@ -7,6 +7,7 @@ use Kiwilan\Ebook\Formats\Epub\Parser\EpubContainer;
 use Kiwilan\Ebook\Formats\Epub\Parser\EpubHtml;
 use Kiwilan\Ebook\Formats\Epub\Parser\NcxItem;
 use Kiwilan\Ebook\Formats\Epub\Parser\OpfItem;
+use Pest\Expectation;
 
 it('can parse epub entity', function () {
     $ebook = Ebook::read(EPUB);
@@ -102,11 +103,11 @@ it('can read epub metadata', function () {
     expect($opf)->toBeInstanceOf(OpfItem::class);
     expect($ncx)->toBeInstanceOf(NcxItem::class);
     expect($chapters)->toBeArray()
-        ->each(fn (Pest\Expectation $expectation) => expect($expectation->value)->toBeInstanceOf(EpubChapter::class));
+        ->each(fn (Expectation $expectation) => expect($expectation->value)->toBeInstanceOf(EpubChapter::class));
     expect($files)->toBeArray()
-        ->each(fn (Pest\Expectation $expectation) => expect($expectation->value)->toBeString());
+        ->each(fn (Expectation $expectation) => expect($expectation->value)->toBeString());
     expect($html)->toBeArray()
-        ->each(fn (Pest\Expectation $expectation) => expect($expectation->value)->toBeInstanceOf(EpubHtml::class));
+        ->each(fn (Expectation $expectation) => expect($expectation->value)->toBeInstanceOf(EpubHtml::class));
     expect($wordsCount)->toBeInt();
     expect($pagesCount)->toBeInt();
 });
@@ -239,7 +240,7 @@ it('can read DRM epub', function () {
 
     $html = $module->getHtml();
     expect($html)->toBeArray()
-        ->each(fn (Pest\Expectation $expectation) => expect($expectation->value)->toBeInstanceOf(EpubHtml::class));
+        ->each(fn (Expectation $expectation) => expect($expectation->value)->toBeInstanceOf(EpubHtml::class));
 
     $ebook->getCover()->saveTo('tests/output/cover-EPUB-DRM-save.jpg');
     expect(file_exists('tests/output/cover-EPUB-DRM-save.jpg'))->toBeTrue();
@@ -252,7 +253,7 @@ it('can get epub chapters', function () {
     expect($epub)->toBeInstanceOf(EpubModule::class);
     $chapters = $epub->getChapters();
     expect($chapters)->toBeArray()
-        ->each(fn (Pest\Expectation $expectation) => expect($expectation->value)->toBeInstanceOf(EpubChapter::class));
+        ->each(fn (Expectation $expectation) => expect($expectation->value)->toBeInstanceOf(EpubChapter::class));
 
     $firstChapter = $chapters[0];
     expect($firstChapter->getLabel())->toBe('Cover');

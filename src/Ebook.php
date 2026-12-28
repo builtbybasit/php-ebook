@@ -3,9 +3,11 @@
 namespace Kiwilan\Ebook;
 
 use DateTime;
+use Illuminate\Support\Facades\Log;
 use Kiwilan\Archive\Archive;
 use Kiwilan\Archive\ArchiveZipCreate;
 use Kiwilan\Archive\Readers\BaseArchive;
+use Kiwilan\Audio\Audio;
 use Kiwilan\Ebook\Creator\EbookCreator;
 use Kiwilan\Ebook\Enums\EbookFormatEnum;
 use Kiwilan\Ebook\Formats\Audio\AudiobookModule;
@@ -77,7 +79,7 @@ class Ebook
         protected int $size = 0,
         protected ?DateTime $createdAt = null,
         protected ?BaseArchive $archive = null,
-        protected ?\Kiwilan\Audio\Audio $audio = null,
+        protected ?Audio $audio = null,
         protected bool $isArchive = false,
         protected bool $isAudio = false,
         protected bool $isMobi = false,
@@ -219,9 +221,9 @@ class Ebook
                 ];
 
                 $log = $msg.' | '.print_r($error, true);
-                if (class_exists(\Illuminate\Support\Facades\Log::class)) {
+                if (class_exists(Log::class)) {
                     try {
-                        \Illuminate\Support\Facades\Log::error($msg, $error);
+                        Log::error($msg, $error);
                     } catch (\Throwable $th) {
                         error_log($log);
                     }
@@ -234,7 +236,7 @@ class Ebook
 
         if ($self->isAudio) {
             AudiobookModule::checkPackage();
-            $self->audio = \Kiwilan\Audio\Audio::read($path);
+            $self->audio = Audio::read($path);
         }
 
         return $self;
@@ -331,7 +333,7 @@ class Ebook
         $file = new \SplFileInfo($this->getpath());
         if ($file->getMTime()) {
             $ts = gmdate("Y-m-d\TH:i:s\Z", $file->getMTime());
-            $dt = new \DateTime($ts);
+            $dt = new DateTime($ts);
             $this->createdAt = $dt;
         }
 
@@ -580,7 +582,7 @@ class Ebook
      *
      * @docs https://github.com/kiwilan/php-audio
      */
-    public function getAudio(): ?\Kiwilan\Audio\Audio
+    public function getAudio(): ?Audio
     {
         return $this->audio;
     }
